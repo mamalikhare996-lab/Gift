@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>یه هدیه برای ایلین ❤️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#ff5d91;--deep:#24152f;--glass:rgba(255,255,255,.09)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Vazirmatn,sans-serif;color:#fff;background:radial-gradient(circle at 15% 15%,#713b78 0,transparent 35%),radial-gradient(circle at 85% 85%,#7d315a 0,transparent 35%),linear-gradient(135deg,#160f27,#321a3e 55%,#1d1735);display:grid;place-items:center;padding:22px;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:35px 35px}
+.wrap{width:min(720px,100%);position:relative}.card{background:var(--glass);border:1px solid #ffffff26;box-shadow:0 25px 80px #08051080;backdrop-filter:blur(18px);border-radius:28px;padding:clamp(22px,5vw,42px);text-align:center;min-height:440px;display:flex;flex-direction:column;justify-content:center;animation:appear .5s ease}
+@keyframes appear{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+h1{font-size:clamp(25px,6vw,38px);margin:0 0 12px}h2{font-size:clamp(21px,5vw,29px);line-height:1.8;margin:0 0 15px}p{color:#f4dfea;line-height:2;margin:8px 0 20px}
+button,.btn{font:600 15px Vazirmatn;cursor:pointer;border:0;border-radius:15px;padding:13px 20px;transition:.2s}
+button:hover{transform:translateY(-2px);filter:brightness(1.08)}button:active{transform:scale(.97)}
+.primary{background:linear-gradient(135deg,#ff76a4,#e83d82);color:white;box-shadow:0 8px 25px #e83d8245}.soft{background:#ffffff16;color:white;border:1px solid #ffffff24}.danger{background:#5b334c;color:#fff}.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}.row button{min-width:125px}
+input,textarea{width:100%;font:500 16px Vazirmatn;color:white;background:#ffffff12;border:1px solid #ffffff35;border-radius:15px;padding:15px;outline:none;margin:12px 0;text-align:right}
+textarea{min-height:120px;resize:vertical}input:focus,textarea:focus{border-color:#ff80ae;box-shadow:0 0 0 3px #ff5d9125}
+.progress{height:6px;background:#ffffff20;border-radius:9px;overflow:hidden;margin:0 0 24px}.bar{height:100%;width:0;background:linear-gradient(90deg,#ff9aba,#ff4e8d);transition:.3s}
+.topline{display:flex;justify-content:space-between;color:#f4c9dd;font-size:13px;margin-bottom:12px}
+.gift{font-size:105px;cursor:pointer;display:inline-block;filter:drop-shadow(0 12px 18px #0005);transition:.25s;user-select:none}.gift:hover{transform:rotate(-8deg) scale(1.07)}.gift.shake{animation:shake .4s}@keyframes shake{25%{transform:rotate(12deg)}50%{transform:rotate(-12deg)}75%{transform:rotate(8deg)}}
+.hidden{display:none!important}.admin-link{position:fixed;bottom:12px;left:12px;font-size:12px;padding:8px 12px;opacity:.72}.counter{font-size:12px;color:#eac8dc;margin-top:14px}.kiss{font-size:85px;display:inline-block;cursor:pointer;animation:pulse 1.2s infinite}@keyframes pulse{50%{transform:scale(1.15)}}
+.result{font-size:clamp(25px,6vw,38px);line-height:1.9}.small{font-size:12px;color:#d9bad0}.admin-row{text-align:right;background:#ffffff0d;border:1px solid #ffffff1a;border-radius:15px;padding:14px;margin:10px 0}.admin-row b{color:#ffb1ce}.admin-row p{margin:5px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+#adminView{max-height:70vh;overflow:auto}.tag{display:inline-block;background:#ff5d9128;border-radius:30px;padding:5px 10px;font-size:12px;margin:3px}
+</style></head>
+<body>
+<div class="wrap"><main class="card" id="app"></main></div>
+<button class="soft admin-link" id="adminOpen">ادمین پنل</button>
+<script>
+const app=document.getElementById('app');
+const state={step:-1,answers:{},noCount:0,elaineCount:0,done:false,giftClicks:0,kiss:false};
+const questions=[
+{title:'دوستم داری؟',type:'q1'},
+{title:'در چه حد دوستم داری؟',hint:'ایلین خانوم 👇',type:'text'},
+{title:'اگه یه روز بهت بگم برو دیگه دوستت ندارم واکنشت چیه؟',hint:'اینجا بنویسسسسسس آفرین 👇',type:'text'},
+{title:'من خوشگل‌ترم یا تو؟؟؟؟؟ راستشو بگووو هااا',type:'q4'},
+{title:'اگه قرار باشه یک روزی رو برای جدا شدن از من انتخاب کنی چه روزی رو انتخاب می‌کنی؟',hint:'تاریخ رو با سال دلخواهت بنویس؛ مثلاً ۲۸ آذر ۱۴۰۸',type:'date'},
+{title:'مطمئنی دوستم داری دیگههههه؟',type:'q6'},
+{title:'بوسسس بدههههه',type:'kiss'},
+{title:'تو نفسسس منییی',type:'q8'},
+{title:'ناناناناناییییییی زوددد باششش نانای کنننن',type:'q9'},
+{title:'واقعاً جواب‌ها از ته قلبت بوددد؟',type:'q10'}
+];
+function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function shell(content){app.innerHTML=content}
+function gift(){shell(`<h1>یه کادوی کوچولو برای ایلین ❤️</h1><p>برای باز کردنش سه بار روش بزن!</p><div class="gift" id="gift">🎁</div><p id="giftMsg">۰ از ۳</p>`);document.getElementById('gift').onclick=()=>{state.giftClicks++;let el=document.getElementById('gift');el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');document.getElementById('giftMsg').textContent=state.giftClicks+' از ۳';if(state.giftClicks>=3){shell(`<h1>هه فکر کردی کادوعه؟ 😭</h1><h2>نه باو جواب سؤال‌هارو بده 🗿😂</h2><button class="primary" id="start">شروع کنیم؟ ❤️</button>`);document.getElementById('start').onclick=()=>{state.step=0;render()}}}}
+function progress(){return `<div class="topline"><span>سؤال ${state.step+1} از ۱۰</span><span>${Math.round((state.step+1)*10)}٪</span></div><div class="progress"><div class="bar" style="width:${(state.step+1)*10}%"></div></div>`}
+function nav(){return `<div class="row">${state.step>0?'<button class="soft" id="back">سؤال قبلی</button>':''}</div>`}
+function next(){state.step++;render()}
+function saveAnswer(v){state.answers[state.step]=v}
+function render(){
+ if(state.step<0)return gift();
+ if(state.step>=10)return finish();
+ const q=questions[state.step];let body=progress()+`<h2>${q.title}</h2>${q.hint?`<p>${q.hint}</p>`:''}`;
+ if(q.type==='q1')body+=`<div class="row"><button class="danger" id="runNo">نه 🙃</button><button class="primary" id="yes">صد در صد ❤️</button></div><div class="counter" id="ncount">گزینه نه: ${state.noCount} بار</div>`;
+ if(q.type==='text')body+=`<textarea id="answer" placeholder="اینجا بنویس...">${safe(state.answers[state.step]||'')}</textarea><button class="primary" id="send">ارسال و سؤال بعدی</button>`;
+ if(q.type==='date')body+=`<input id="answer" type="text" placeholder="مثلاً ۲۸ آذر ۱۴۰۸" value="${safe(state.answers[state.step]||'')}"><button class="primary" id="send">ارسال و سؤال بعدی</button>`;
+ if(q.type==='q4')body+=`<div class="row"><button class="primary" id="amir">معلومه دیگه امیر 😎</button><button class="soft" id="elaine">صد در صد ایلین خانوم 💅</button></div><div class="counter">تعداد انتخاب «صد در صد ایلین خانوم»: ${state.elaineCount}</div>`;
+ if(q.type==='q6')body+=`<div class="row"><button class="primary" data-val="آره">آره ❤️</button><button class="soft" data-val="نه">نه 🥲</button></div>`;
+ if(q.type==='kiss')body+=`<div class="kiss" id="kiss">💋</div><p id="kissText">روی بوسه بزن تا دریافتش کنی!</p>${state.kiss?'<button class="primary" id="goNext">سؤال بعدی</button>':''}`;
+ if(q.type==='q8')body+=`<div class="row">${['نه من زندگیتم ❤️','نه تو نفسسس منی 🫀','نه دوست ندارم 💔'].map(x=>`<button class="soft" data-val="${x}">${x}</button>`).join('')}</div>`;
+ if(q.type==='q9')body+=`<div class="row"><button class="primary" data-val="نینایی ناییییییی">نینایی ناییییییی</button><button class="soft" data-val="نه نمیخواهم نانای کنم 💔">نه نمیخواهم نانای کنم 💔</button></div>`;
+ if(q.type==='q10')body+=`<div class="row"><button class="primary" data-val="آره">آره ❤️</button><button class="soft" data-val="نه">نه 💔</button></div>`;
+ body+=nav();shell(body);
+ const back=document.getElementById('back');if(back)back.onclick=()=>{state.step--;render()};
+ const run=document.getElementById('runNo');if(run){run.onclick=()=>{state.noCount++;state.answers[0]=`نه (تعداد کلیک: ${state.noCount})`;let b=document.getElementById('runNo');b.style.position='relative';b.style.transform=`translate(${Math.random()*180-90}px,${Math.random()*80-40}px)`;document.getElementById('ncount').textContent=`گزینه نه: ${state.noCount} بار`;};}
+ const yes=document.getElementById('yes');if(yes)yes.onclick=()=>{saveAnswer('صد در صد');next()};
+ const send=document.getElementById('send');if(send)send.onclick=()=>{let v=document.getElementById('answer').value.trim();if(!v)return alert('اول جوابت رو بنویس ❤️');if(!confirm('مطمئنی؟ تموم شد؟'))return;saveAnswer(v);next()};
+ const amir=document.getElementById('amir');if(amir)amir.onclick=()=>{saveAnswer('معلومه دیگه امیر');next()};
+ const el=document.getElementById('elaine');if(el)el.onclick=()=>{state.elaineCount++;saveAnswer('صد در صد ایلین خانوم');el.style.transform=`scale(${Math.max(.35,1-state.elaineCount*.13)})`;amir.style.transform=`scale(${1+state.elaineCount*.12})`;el.textContent=`صد در صد ایلین خانوم (${state.elaineCount})`;};
+ document.querySelectorAll('[data-val]').forEach(b=>b.onclick=()=>{saveAnswer(b.dataset.val);if(state.step===6){}next()});
+ const kiss=document.getElementById('kiss');if(kiss)kiss.onclick=()=>{state.kiss=true;saveAnswer('بوس فرستاد ❤️');kiss.animate([{transform:'scale(1)'},{transform:'scale(1.5) rotate(-12deg)'},{transform:'scale(1)'}],{duration:650});document.getElementById('kissText').textContent='موووچ! 😘❤️';if(!document.getElementById('goNext')){let b=document.createElement('button');b.className='primary';b.id='goNext';b.textContent='سؤال بعدی';b.onclick=next;app.appendChild(b)}};
+ const gn=document.getElementById('goNext');if(gn)gn.onclick=next;
+}
+async function finish(){
+ const final=state.answers[9]==='آره'?'<div class="result">بوسسسسس بهتتتتتتتتتتت ❤️💖💖</div>':'<div class="result">بییی ادبببببب! دیگه دوست ندارم قهررر 😭💔</div>';
+ shell(`<div class="result">${final}</div><p>جواب‌هات ثبت می‌شن... ❤️</p><div id="status" class="small">در حال ارسال امن جواب‌ها</div>`);
+ try{let r=await fetch('/.netlify/functions/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({answers:state.answers,noCount:state.noCount,elaineCount:state.elaineCount,finishedAt:new Date().toISOString()})});if(!r.ok)throw new Error(await r.text());document.getElementById('status').textContent='جواب‌ها با موفقیت ثبت شدند ❤️'}
+ catch(e){document.getElementById('status').textContent='اتصال به سرور برقرار نشد؛ سایت باید روی Netlify و با تنظیمات راهنما منتشر شود.'}
+}
+document.getElementById('adminOpen').onclick=adminLogin;
+function adminLogin(){shell(`<h1>پنل مدیریت 🔐</h1><p>کد ورود رو وارد کن.</p><input id="pin" type="password" placeholder="کد مدیریت"><div class="row"><button class="primary" id="login">ورود</button><button class="soft" id="return">بازگشت</button></div><div id="err" class="small"></div>`);document.getElementById('return').onclick=()=>{state.step=9;render()};document.getElementById('login').onclick=loadAdmin}
+async function loadAdmin(){let pin=document.getElementById('pin').value;let r=await fetch('/.netlify/functions/admin',{headers:{'x-admin-code':pin}});if(!r.ok){document.getElementById('err').textContent='کد اشتباه است یا سرور تنظیم نشده.';return}let data=await r.json();shell(`<h1>پاسخ‌های ایلین 💌</h1><p>تعداد پاسخ‌دهنده‌ها: ${data.length}</p><div id="adminView">${data.map((x,i)=>`<section class="admin-row"><b>پاسخ‌دهنده ${data.length-i}</b><div class="tag">کلیک روی نه: ${x.no_count}</div><div class="tag">انتخاب ایلین: ${x.elaine_count}</div>${Object.entries(x.answers||{}).sort((a,b)=>Number(a[0])-Number(b[0])).map(([k,v])=>`<p><b>سؤال ${Number(k)+1}:</b> ${safe(v)}</p>`).join('')}<div class="small">${safe(x.created_at||'')}</div></section>`).join('')||'هنوز جوابی ثبت نشده.'}</div><div class="row"><button class="soft" id="backHome">بازگشت</button></div>`);document.getElementById('backHome').onclick=()=>{state.step=9;render()}}
+gift();
+</script></body></html>
